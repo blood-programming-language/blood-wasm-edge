@@ -1,10 +1,11 @@
 # blood-wasm-edge
 
-> Minimal WASI output runtime and Blood Wasm example. Independent community local candidate, not released.
+> Minimal WASI output runtime and Blood Wasm example. Independent experimental community project.
 
 ## Reference
 - [README](README.md)
 - [Implementation](run.js)
+- [Manifest](workspace.blood)
 - [Agent skill](skills/blood-wasm-edge/SKILL.md)
 - [Security](SECURITY.md)
 
