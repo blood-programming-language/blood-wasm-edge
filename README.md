@@ -33,7 +33,7 @@ MIT license; upstream vendored components keep their original notices.
 ## Related projects
 
 - [Blood Programming Language community](https://github.com/blood-programming-language)
-- [Documentation](https://blood-programming-language.github.io/libraries/blood-wasm-edge/)
+- [Documentation](https://blood-programming-language.github.io/libraries-blood-wasm-edge.html)
 - [blood-mcp](https://github.com/blood-programming-language/blood-mcp)
 - [blood-sandbox](https://github.com/blood-programming-language/blood-sandbox)
 
