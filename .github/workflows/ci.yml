@@ -1,0 +1,26 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sudo apt-get update && sudo apt-get install -y clang lld
+      - name: Install pinned Blood toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp=$(mktemp -d)
+          cd "$temp"
+          base=https://github.com/anomalyco/blood/releases/download/v0.0.28
+          curl --proto '=https' -fLsS "$base/blood-0.0.28-linux-x86_64.tar.gz" -o blood-0.0.28-linux-x86_64.tar.gz
+          curl --proto '=https' -fLsS "$base/SHA256SUMS.txt" -o SHA256SUMS.txt
+          curl --proto '=https' -fLsS https://raw.githubusercontent.com/anomalyco/blood/v0.0.28/tools/install/install.sh -o install.sh
+          echo '29e42b571c5a519500dd65a94a285d20ade25f9a953f78c935f139309b526251  install.sh' | sha256sum -c -
+          echo '6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b  blood-0.0.28-linux-x86_64.tar.gz' | sha256sum -c -
+          sh install.sh --version 0.0.28 --archive "$temp/blood-0.0.28-linux-x86_64.tar.gz" --checksums "$temp/SHA256SUMS.txt"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - run: |
+          cd example && blood build hello.main --target wasm32-wasip1 -o hello.wasm && cd .. && node --test test.js
