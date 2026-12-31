@@ -1,0 +1,20 @@
+# blood-wasm-edge technical context
+
+Minimal WASI output runtime and Blood Wasm example
+
+Status: local candidate.
+Verification: cd example && blood build hello.main --target wasm32-wasip1 -o hello.wasm && cd .. && node --test test.js
+
+Scope: Only minimal WASI output and exit; not production edge hosting.
+
+'use strict';
+const fs=require('node:fs');
+const {Worker}=require('node:worker_threads');
+const path=require('node:path');
+const file=process.argv[2];
+if(!file||fs.statSync(file).size>16*1024*1024)throw Error('Wasm file required, maximum 16 MiB');
+const bytes=fs.readFileSync(file);
+const w=new Worker(path.join(__dirname,'runtime-worker.js'),{workerData:bytes});
+const timer=setTimeout(()=>{w.terminate();console.error('Execution timed out');process.exitCode=1},5000);
+w.on('message',m=>{clearTimeout(timer);if(m.error){console.error(m.error);process.exitCode=1}else{process.stdout.write(m.output);process.exitCode=m.exit?1:0}});
+w.on('error',e=>{clearTimeout(timer);console.error(e.message);process.exitCode=1});

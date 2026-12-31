@@ -1,0 +1,12 @@
+# blood-wasm-edge
+
+> Minimal WASI output runtime and Blood Wasm example. Independent community local candidate, not released.
+
+## Reference
+- [README](README.md)
+- [Implementation](run.js)
+- [Agent skill](skills/blood-wasm-edge/SKILL.md)
+- [Security](SECURITY.md)
+
+## Scope
+Only minimal WASI output and exit; not production edge hosting.
