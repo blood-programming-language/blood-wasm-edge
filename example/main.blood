@@ -1,5 +1,13 @@
 namespace hello
 
+pub fn message() -> str {
+    "Hello from Blood Wasm\n"
+}
+
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    std.sys.Stdio.write_out("Hello from Blood Wasm\n")?
+    std.sys.Stdio.write_out(message())?
+}
+
+test "WASI output payload" {
+    assert message() == "Hello from Blood Wasm\n"
 }
