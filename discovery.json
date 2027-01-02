@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/blood-programming-language/blood-wasm-edge",
+  "name": "blood-wasm-edge",
+  "description": "Minimal WASI output runtime and Blood Wasm example",
+  "community": "independent",
+  "upstream": "https://github.com/anomalyco/blood",
+  "observed_on": "2027-01-03",
+  "source_revision": "980f4d08ca554efc26186c38c26e20003607aa69",
+  "source": "https://github.com/blood-programming-language/blood-wasm-edge/commit/980f4d08ca554efc26186c38c26e20003607aa69",
+  "documentation": "https://blood-programming-language.github.io/libraries-blood-wasm-edge.html",
+  "license": "MIT",
+  "observed_topics": [],
+  "proposed_topics": [
+    "blood-lang",
+    "blood-programming-language",
+    "webassembly",
+    "wasi"
+  ],
+  "manifest": [
+    {
+      "path": "example/package.blood",
+      "name": "hello",
+      "version": "0.1.0",
+      "source": "https://github.com/blood-programming-language/blood-wasm-edge/blob/980f4d08ca554efc26186c38c26e20003607aa69/example/package.blood",
+      "registry_status": "not_checked"
+    }
+  ],
+  "github_releases_observed": 0,
+  "qualification": "public source inspected; runtime compatibility and registry publication not verified",
+  "references": {
+    "agent_instructions": "AGENTS.md",
+    "skill": "SKILL.md",
+    "security": "SECURITY.md",
+    "ecosystem": "https://blood-programming-language.github.io/api/ecosystem.json",
+    "evidence": "https://blood-programming-language.github.io/api/evidence.json"
+  }
+}

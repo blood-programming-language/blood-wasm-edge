@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the exact source revision for reproducibility."
+title: "blood-wasm-edge — Blood community tooling"
+authors:
+  - name: Blood Programming Language Community
+repository-code: https://github.com/blood-programming-language/blood-wasm-edge
+url: https://blood-programming-language.github.io/libraries-blood-wasm-edge.html
+license: MIT

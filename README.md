@@ -29,3 +29,11 @@ Run the included module: `node run.js example/hello.wasm`. The build command abo
 - [Support the maintainer](https://github.com/sponsors/CodesbyFebin)
 
 MIT license; upstream vendored components keep their original notices.
+
+## Ecosystem discovery and source evidence
+
+- [Project reference](https://blood-programming-language.github.io/libraries-blood-wasm-edge.html) and [ecosystem catalog](https://blood-programming-language.github.io/api/repositories.json)
+- [Machine-readable project metadata](discovery.json), [CodeMeta](codemeta.json) and [citation](CITATION.cff)
+- [Public evidence ledger](https://blood-programming-language.github.io/api/evidence.json) and [compiler compatibility ledger](https://blood-programming-language.github.io/api/compatibility.json)
+
+This independent community repository is experimental. The metadata records observed public source at [980f4d08ca55](https://github.com/blood-programming-language/blood-wasm-edge/commit/980f4d08ca554efc26186c38c26e20003607aa69); it does not certify compilation, registry publication, search ranking, or a qualified release. Suggested topics are proposals until observed in live GitHub metadata.
